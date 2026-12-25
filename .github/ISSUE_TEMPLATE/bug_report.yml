@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a problem with JellyfinWrapped
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please check the troubleshooting section of the README first. Never paste API keys.
+  - type: input
+    id: plugin
+    attributes:
+      label: JellyfinWrapped version
+    validations:
+      required: true
+  - type: input
+    id: jellyfin
+    attributes:
+      label: Jellyfin version
+      placeholder: "12.x or 10.11.x"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run Jellyfin?
+      options: [Docker, Linux package, Windows, macOS, Other]
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Browser or app
+      placeholder: "Firefox 150, Jellyfin for Android"
+  - type: input
+    id: ai
+    attributes:
+      label: AI provider and model, if it is about the AI
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Jellyfin log lines
+      description: Remove keys, links and private names.
+      render: text

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="JellyfinWrapped icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a3adb"/>
+      <stop offset="0.55" stop-color="#8a3fd1"/>
+      <stop offset="1" stop-color="#f0518f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="104" y="150" width="150" height="225" rx="26" fill="#fff" opacity=".38" transform="rotate(-14 179 262)"/>
+  <rect x="258" y="150" width="150" height="225" rx="26" fill="#fff" opacity=".38" transform="rotate(14 333 262)"/>
+  <rect x="166" y="116" width="180" height="270" rx="30" fill="#fff"/>
+  <path d="M256 172l20 57 57 20-57 20-20 57-20-57-57-20 57-20z" fill="#8a3fd1"/>
+  <path d="M205 346h102" stroke="#f0518f" stroke-width="14" stroke-linecap="round"/>
+</svg>
