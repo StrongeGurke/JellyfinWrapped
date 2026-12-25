@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "guid": "8fe080a2-a180-4e08-ba50-9788d8f52a7b",
+    "versions": [
+      {
+        "version": "1.0.0.1",
+        "changelog": "Release 1.0.0",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/StrongeGurke/JellyfinWrapped/releases/download/v1.0.0/jellyfinwrapped_1.0.0.1_jellyfin-12.zip",
+        "checksum": "2a1cd5976c86a913529b6cfad4a0f44d",
+        "timestamp": "2026-12-25T17:33:24Z"
+      },
+      {
+        "version": "1.0.0.0",
+        "changelog": "Release 1.0.0",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/StrongeGurke/JellyfinWrapped/releases/download/v1.0.0/jellyfinwrapped_1.0.0.0_jellyfin-10.11.zip",
+        "checksum": "1726add678d40bcebebbc427c59e39a3",
+        "timestamp": "2026-12-25T17:33:18Z"
+      }
+    ],
+    "name": "JellyfinWrapped",
+    "description": "An animated, personal year in review inside Jellyfin. Themes, slides and privacy are up to each user, and an AI of your choice can optionally write a version of its own. Unofficial third-party plugin.",
+    "overview": "A year in review for every user: top series, hours, genres and more.",
+    "owner": "StrongeGurke",
+    "category": "General",
+    "imageUrl": "https://raw.githubusercontent.com/StrongeGurke/JellyfinWrapped/main/assets/icon.png"
+  }
+]
