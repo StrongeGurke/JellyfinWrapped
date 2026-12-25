@@ -3,6 +3,22 @@
     "guid": "8fe080a2-a180-4e08-ba50-9788d8f52a7b",
     "versions": [
       {
+        "version": "1.0.1.1",
+        "changelog": "Release 1.0.1",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/StrongeGurke/JellyfinWrapped/releases/download/v1.0.1/jellyfinwrapped_1.0.1.1_jellyfin-12.zip",
+        "checksum": "f079b731cb30601fd5a7774fcdf91094",
+        "timestamp": "2026-12-25T18:13:08Z"
+      },
+      {
+        "version": "1.0.1.0",
+        "changelog": "Release 1.0.1",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/StrongeGurke/JellyfinWrapped/releases/download/v1.0.1/jellyfinwrapped_1.0.1.0_jellyfin-10.11.zip",
+        "checksum": "b271c18fc801eb9858b06706680c526b",
+        "timestamp": "2026-12-25T18:13:17Z"
+      },
+      {
         "version": "1.0.0.1",
         "changelog": "Release 1.0.0",
         "targetAbi": "12.0.0.0",
