@@ -84,16 +84,20 @@ public static class Calendar
     public static string? Default(IReadOnlyList<PeriodInfo> periods)
         => (periods.FirstOrDefault(p => p.Kind == "year" && p.Opens is null) ?? periods.FirstOrDefault(p => p.Opens is null))?.Key;
 
-    /// <summary>The year whose review has just opened, if it is still news.</summary>
+    /// <summary>
+    /// The current year, once its review has opened. Never later than December 31: a look back is old news in January.
+    /// If the year is open from its first day on, it is announced in December, when there is something to look back on.
+    /// </summary>
     public static string? Announced(IReadOnlyList<PeriodInfo> periods, PluginConfiguration config, DateOnly today)
         => !config.Announce ? null : periods.FirstOrDefault(p =>
         {
-            if (p.Kind != "year" || p.Opens is not null)
+            if (p.Kind != "year" || p.Opens is not null || int.Parse(p.Key, CultureInfo.InvariantCulture) != today.Year)
             {
                 return false;
             }
 
-            var age = today.DayNumber - Opening(config.OpenFrom, int.Parse(p.Key, CultureInfo.InvariantCulture)).DayNumber;
+            var opened = Opening(config.OpenFrom, today.Year);
+            var age = today.DayNumber - (opened.DayOfYear == 1 ? new DateOnly(today.Year, 12, 1) : opened).DayNumber;
             return age >= 0 && age < config.AnnounceDays;
         })?.Key;
 

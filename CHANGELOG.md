@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.2] - 2026-12-25
+
+- A year is announced in December only, no longer until the end of January.
+- A page or app that stays open notices on its own when a new year opens.
+
 ## [1.0.1] - 2026-12-25
 
 - Titles whose files were moved or replaced get their picture, genres and year back, and are no longer listed twice.

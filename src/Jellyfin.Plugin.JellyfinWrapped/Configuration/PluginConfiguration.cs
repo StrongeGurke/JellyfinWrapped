@@ -36,8 +36,8 @@ public class PluginConfiguration : BasePluginConfiguration
 
     public bool Announce { get; set; } = true;
 
-    /// <summary>For how many days after opening a new Wrapped is announced.</summary>
-    public int AnnounceDays { get; set; } = 60;
+    /// <summary>For how many days after opening a new Wrapped is announced, at most until the end of the year.</summary>
+    public int AnnounceDays { get; set; } = 31;
 
     public bool AllowMonthly { get; set; } = true;
 

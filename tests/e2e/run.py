@@ -240,7 +240,8 @@ def run(abi, plugin_dir, posters, work, tag, keep):
         jf.login("alice")
     configure(OpenFrom=today.strftime("%m-%d"), AllowMonthly=False, AllowAllTime=False)
     me = jf.mine()
-    ok("it is announced on the opening day", me["announce"] == year, me["announce"])
+    first_day = (today.month, today.day) == (1, 1)   # then the year counts as always open and is announced in December
+    ok("it is announced on the opening day", me["announce"] == (None if first_day else year), me["announce"])
     jf.mine("/Seen", "POST", {"period": year})
     ok("but only once", jf.mine()["announce"] is None)
     ok("months and all time can be turned off", {p["kind"] for p in me["periods"]} == {"year"} and jf.raw("/JellyfinWrapped/Me/Wrapped?period=all")[0] == 404)

@@ -12,6 +12,7 @@
   var button = null;
   var note = null;
   var player = null;      // the open player
+  var asked = { day: '', at: 0 };   // when the server was last asked about this user
   var ownAi = { provider: '', key: '', model: '' };   // only in memory
   var linkUsed = '';
 
@@ -1653,11 +1654,19 @@
     open({ period: match[1] });
   }
 
+  function today() { return new Date().toDateString(); }
+
+  /** Pages stay open for weeks. A new day can open a new year, or end the announcement of the old one. */
+  function outdated() { return !player && !document.hidden && (asked.day !== today() || Date.now() - asked.at > 6 * 3600000); }
+
   function start() {
     var current = userId;
+    asked = { day: today(), at: Date.now() };
     return call('GET', 'Me', null, { zone: ZONE }).then(function (answer) {
       if (current !== userId) { return; }
+      if (me && player) { asked.at = 0; return; }   // do not change anything under an open review
       me = answer;
+      if (note && !me.announce) { note.remove(); note = null; }
       placeButton();
       followLink();
       window.setTimeout(announce, 2500);
@@ -1679,6 +1688,7 @@
       wish = '';
       if (now) { start(); }
     } else if (me) {
+      if (outdated()) { start(); }
       placeButton();
       announce();
       if (note && busy()) { note.remove(); note = null; }

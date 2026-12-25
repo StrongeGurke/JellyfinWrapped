@@ -158,11 +158,42 @@ public class StatsTests
         Assert.Equal("2026", Calendar.Default(open));
         Assert.Equal("2026", Calendar.Announced(open, config, new DateOnly(2026, 12, 1)));
         Assert.Equal(["2026", "2024", "2026-11", "all"], open.Select(p => p.Key));
+    }
 
-        // In January the last year is still news, in summer it is not.
-        var later = Calendar.List(days, config, new DateOnly(2027, 1, 10));
-        Assert.Equal("2026", Calendar.Announced(later, config, new DateOnly(2027, 1, 10)));
-        Assert.Null(Calendar.Announced(later, config, new DateOnly(2027, 7, 1)));
+    [Theory]
+    [InlineData("12-01", 31)]
+    [InlineData("12-01", 365)]
+    [InlineData("01-01", 31)]
+    public void Every_year_is_found_and_announced_in_december_only(string openFrom, int announceDays)
+    {
+        var config = new PluginConfiguration { OpenFrom = openFrom, AnnounceDays = announceDays };
+        var first = new DateOnly(2026, 1, 1);
+        var days = new HashSet<DateOnly>();
+        for (var today = first; today.Year < 2042; today = today.AddDays(1))
+        {
+            days.Add(today);
+            var periods = Calendar.List(days, config, today);
+            var year = today.Year.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            Assert.Equal(today.Year - first.Year + 1, periods.Count(p => p.Kind == "year"));
+            Assert.Equal(year, periods[0].Key);
+            Assert.Equal(today.Month == 12 ? year : null, Calendar.Announced(periods, config, today));
+            if (openFrom == "12-01" && today.Year > first.Year)
+            {
+                // From January to November people get the year that is over.
+                Assert.Equal(today.Month == 12 ? year : (today.Year - 1).ToString(System.Globalization.CultureInfo.InvariantCulture), Calendar.Default(periods));
+            }
+        }
+    }
+
+    [Fact]
+    public void A_late_opening_is_not_announced_in_january()
+    {
+        var config = new PluginConfiguration { OpenFrom = "12-28", AnnounceDays = 60 };
+        DateOnly[] days = [new(2026, 5, 1)];
+        string? On(DateOnly today) => Calendar.Announced(Calendar.List(days, config, today), config, today);
+        Assert.Null(On(new(2026, 12, 27)));
+        Assert.Equal("2026", On(new(2026, 12, 31)));
+        Assert.Null(On(new(2027, 1, 1)));
     }
 
     [Theory]

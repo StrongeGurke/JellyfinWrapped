@@ -35,7 +35,7 @@ That is all. The history is imported about two minutes after the start, or at on
 ## Features
 
 - **23 kinds of slides**: total time, comparison with last year, a quiz, top series and movies, genres, time of day, calendar, records, first and last play, actors and directors, decades, music, apps, achievements, your viewer type and a summary. Slides with nothing to tell are skipped.
-- **Years, months and all time.** The current year opens on December 1, or whenever you say, with a small announcement.
+- **Years, months and all time.** Every new year is found by itself. It opens on December 1, or whenever you say, with a small announcement that ends with the year.
 - **Made for you**: 14 themes or your own colors, 7 backgrounds, 5 letterings, 5 transitions, podium, list or poster wall, hours, minutes or days, speed, and the order of the slides. You set the default, users may change it for themselves.
 - **Your own slides** for everybody, such as a thank you at the end.
 - **The whole server**: a review of everybody together, and a rank among the others. Never with names, and only if at least three people take part.

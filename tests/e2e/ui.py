@@ -220,6 +220,17 @@ def special(b):
     empty.locator(".jw-player").wait_for(timeout=30000)
     b.shot(empty, "empty")
     b.check("without plays there is a friendly text", "Nothing to look back on yet" in empty.locator(".jw-player").inner_text())
+    # A page that was left open for a day, while the answer of the server changes.
+    late = b.open_as("bob", button=False)
+    late.wait_for_function("performance.getEntriesByType('resource').some(r => r.name.includes('JellyfinWrapped/Me?') && r.responseEnd)")
+    answer = dict(late.evaluate("fetch('../JellyfinWrapped/Me', { headers: { Authorization: 'MediaBrowser Token=\"' + ApiClient.accessToken() + '\"' } }).then(r => r.json())"))
+    late.route("**/JellyfinWrapped/Me?*", lambda route: route.fulfill(json=dict(answer, periods=[{"key": "2031", "kind": "year", "label": "2031"}], period="2031", announce="2031")))
+    late.wait_for_timeout(4000)
+    b.check("an open page does not ask all the time", late.locator(".jw-note").count() == 0)
+    late.evaluate("() => { const now = Date.now, day = 86400000; const Old = Date; window.Date = class extends Old { constructor(...a) { a.length ? super(...a) : super(now() + day); } static now() { return now() + day; } }; }")
+    late.locator(".jw-note", has_text="2031").wait_for(timeout=15000)
+    b.check("but it notices the next day that a new year has opened", late.locator(".jw-open").count() == 1)
+    late.unroute("**/JellyfinWrapped/Me?*")
     calm = b.open_as("carol", reduced_motion="reduce")
     if calm.locator(".jw-note").count():
         calm.locator(".jw-note .jw-btn").last.click()
