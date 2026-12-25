@@ -76,6 +76,7 @@ Automatically tested on Linux with the official Docker images. The AI providers 
 | --- | --- |
 | No button in the header | It appears once something was watched. Else reload with Ctrl+F5 and check that **Add the review to the web interface** is on. A proxy that caches `index.html` must be refreshed. |
 | The current year is missing | It opens on the day set in the settings. Administrators can always look ahead. |
+| A title has no picture or genres | It is no longer in the library under this name, or several movies share it. |
 | Hours seem too low | Before the installation only Playback Reporting knows real times. Without it, Jellyfin remembers just the last play of each title. |
 | No comparison with last year | It is shown once last year was recorded from its beginning. |
 | No review of the server | At least three people must have watched something and take part. |

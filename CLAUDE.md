@@ -36,7 +36,7 @@ For Jellyfin 10.11 add `-p:JellyfinAbi=10.11` to the publish command and use `--
 ## Things to know
 
 - Importing again must never add a play twice, and never bring back what a user deleted (`HistoryFrom`).
-- Titles are matched by name (`KeyOf`), not by id, because replaced files get a new id.
+- Titles are matched by name (`KeyOf`), not by id, because replaced files get a new id. Plays with an unknown id are looked up in the library by name (`ItemCatalog.Named`).
 - Anything about other people needs `FewestPeople` participants, contains no names, and shows only titles the reader may see.
 - The AI must never get user names or times of single plays. Its answer is untrusted.
 - Users may only reach the fixed provider addresses. A free address for them would let them send requests from the server.

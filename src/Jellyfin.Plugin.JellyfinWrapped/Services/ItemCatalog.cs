@@ -42,6 +42,24 @@ public sealed class ItemCatalog
 
     public Title? Find(Guid id) => id != Guid.Empty && _library.GetItemById(id) is { } item ? Describe(item) : null;
 
+    /// <summary>Series or movies with exactly this name. <see cref="Title.GroupId"/> is the one to show.</summary>
+    public List<Title> Named(string kind, string name)
+    {
+        if (kind is not ("Episode" or "Movie"))
+        {
+            return [];
+        }
+
+        var items = _library.GetItemList(new InternalItemsQuery
+        {
+            IncludeItemTypes = [kind == "Movie" ? BaseItemKind.Movie : BaseItemKind.Series],
+            Name = name,
+            Recursive = true,
+        });
+        return items.Where(i => string.Equals(i.Name?.Trim(), name, StringComparison.OrdinalIgnoreCase))
+            .Select(i => Describe(i) with { GroupId = i.Id }).ToList();
+    }
+
     public Play ToPlay(BaseItem item, DateTime start, int seconds, string? client, string? origin)
     {
         var title = Describe(item);

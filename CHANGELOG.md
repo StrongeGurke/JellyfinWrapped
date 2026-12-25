@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.1] - 2026-12-25
+
+- Titles whose files were moved or replaced get their picture, genres and year back, and are no longer listed twice.
+- A hidden movie stays hidden when its file is moved or deleted.
+
 ## [1.0.0] - 2026-12-25
 
 The first release.

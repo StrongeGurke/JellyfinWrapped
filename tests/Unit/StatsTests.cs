@@ -188,4 +188,27 @@ public class StatsTests
         Assert.Equal(WrappedService.KeyOf("Movie", "Dune ", null, 2021), WrappedService.KeyOf("Movie", "dune", null, 2021));
         Assert.NotEqual(WrappedService.KeyOf("Movie", "Dune", null, 1984), WrappedService.KeyOf("Movie", "Dune", null, 2021));
     }
+
+    [Fact]
+    public void A_moved_file_is_found_by_its_name_unless_that_is_ambiguous()
+    {
+        static Title Dune(int? year) => new("Dune", null, Guid.NewGuid(), [], year, 0, []);
+        var (old, now, copy) = (Dune(1984), Dune(2021), Dune(2021));
+        Assert.Same(now, WrappedService.Pick([now], null));
+        Assert.Same(now, WrappedService.Pick([now, copy], null));
+        Assert.Same(old, WrappedService.Pick([old, now], 1984));
+        Assert.Null(WrappedService.Pick([old, now], null));
+        Assert.Null(WrappedService.Pick([old], 2021));
+        Assert.Null(WrappedService.Pick([], null));
+    }
+
+    [Theory]
+    [InlineData("movie:dune:2021", "movie:dune:2021", true)]
+    [InlineData("movie:dune:2021", "movie:dune:", true)]
+    [InlineData("movie:dune:", "movie:dune:2021", true)]
+    [InlineData("movie:dune:2021", "movie:dune:1984", false)]
+    [InlineData("movie:dune:part two:2024", "movie:dune:", false)]
+    [InlineData("series:dark", "series:dark matter", false)]
+    public void Hidden_movies_stay_hidden_when_their_year_changes(string hidden, string key, bool expected)
+        => Assert.Equal(expected, WrappedService.IsHidden(new HashSet<string> { hidden }, key));
 }

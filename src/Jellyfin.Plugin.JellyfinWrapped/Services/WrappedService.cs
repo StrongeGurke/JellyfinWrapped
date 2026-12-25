@@ -130,6 +130,33 @@ public sealed class WrappedService
         _ => "video:" + Plain(name),
     };
 
+    /// <summary>
+    /// Finds a title again whose file got a new id, for example because it was moved. Null if several titles have that name,
+    /// because a wrong picture is worse than none.
+    /// </summary>
+    internal static Title? Pick(IReadOnlyList<Title> sameName, int? year)
+    {
+        var possible = sameName.Where(t => year is null || t.Year is null || t.Year == year).ToList();
+        return possible.Select(t => t.Year).Distinct().Count() == 1 ? possible[0] : null;
+    }
+
+    /// <summary>The year of a movie can become known or get lost with its file. It stays hidden either way.</summary>
+    internal static bool IsHidden(IReadOnlySet<string> hidden, string key)
+    {
+        if (hidden.Contains(key))
+        {
+            return true;
+        }
+
+        if (!key.StartsWith("movie:", StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        var name = key[..(key.LastIndexOf(':') + 1)];
+        return hidden.Contains(name) || (key == name && hidden.Any(h => h.StartsWith("movie:", StringComparison.Ordinal) && h[..(h.LastIndexOf(':') + 1)] == name));
+    }
+
     private static string Plain(string text) => text.Trim().ToLowerInvariant();
 
     /// <summary>How long everybody who takes part watched in that time.</summary>
@@ -177,18 +204,23 @@ public sealed class WrappedService
             }
 
             var title = titles[play.Item];
+            Guid? image = title is null ? null : title.GroupId ?? play.Item;
             var name = string.IsNullOrEmpty(title?.Name) ? play.Name : title.Name;
             var group = title?.Group ?? play.Group;
-            var key = KeyOf(play.Kind, name, group, title?.Year ?? play.Year);
-            if (hidden.Contains(key))
-            {
-                continue;
-            }
-
-            Guid? image = title is null ? null : title.GroupId ?? play.Item;
-            if (title is null && relatives.TryGetValue(key, out var relative))
+            if (title is null && relatives.TryGetValue(KeyOf(play.Kind, name, group, play.Year), out var relative))
             {
                 (title, image) = relative;
+            }
+            else if (title is null && (play.Kind == "Episode" ? group : name) is { Length: > 0 } wanted)
+            {
+                title = Pick(Cached($"named|{play.Kind}|{Plain(wanted)}", () => _catalog.Named(play.Kind, wanted.Trim())), play.Kind == "Movie" ? play.Year : null);
+                image = title?.GroupId;
+            }
+
+            var key = KeyOf(play.Kind, name, group, title?.Year ?? play.Year);
+            if (IsHidden(hidden, key))
+            {
+                continue;
             }
 
             var known = title?.Genres is { Count: > 0 } now ? now : play.Genres ?? [];

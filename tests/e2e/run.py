@@ -184,6 +184,11 @@ def run(abi, plugin_dir, posters, work, tag, keep):
     rows.append((datetime.datetime(today.year, 1, 1, 0, 30), ids["alice"], "e" * 32, "Episode", "Deleted Show - s01e01 - Gone", "Web", 1800))
     rows.append((datetime.datetime(today.year, 1, 1, 3, 0), ids["alice"], "d" * 32, "Movie", "Too short", "Web", 20))
     rows.append((datetime.datetime(today.year, 1, 1, 3, 0), "c" * 32, "d" * 32, "Movie", "Somebody else", "Web", 2000))
+    # Files that were moved to another folder: Jellyfin gave them new ids, only the names are the same.
+    some_series = next(iter(episodes))
+    rows.append((datetime.datetime(today.year - 3, 3, 1, 20, 0), ids["admin"], "a" * 32, "Movie", "Neon Harvest", "Web", 3000))
+    rows.append((datetime.datetime(today.year - 3, 3, 2, 20, 0), ids["admin"], movies["Neon Harvest"], "Movie", "Neon Harvest", "Web", 3000))
+    rows.append((datetime.datetime(today.year - 3, 3, 3, 20, 0), ids["admin"], "b" * 32, "Episode", some_series + " - s01e01 - Old name", "Web", 1800))
     world.write_reporting(os.path.join(config, "data", "playback_reporting.db"), rows)
     # Bulk marking of a series does not count as watching, a single film does.
     jf.api("/UserPlayedItems/%s?userId=%s&datePlayed=%s" % (movies["Neon Harvest"], ids["alice"], "2020-05-05T20:00:00Z"), "POST")
@@ -213,6 +218,11 @@ def run(abi, plugin_dir, posters, work, tag, keep):
     ok("a deleted title still counts", "deleted show" in json.dumps(stats["topSeries"]).lower(), stats["topSeries"])
     ok("music is counted", stats["topArtists"] and stats["topArtists"][0]["title"] == "The Velvet Static", stats["topArtists"])
     ok("genres, people, persona and badges are there", stats["genres"] and stats["actors"] and stats["directors"] and stats["persona"] and stats["badges"], stats)
+    jf.login("admin")
+    moved = review(str(today.year - 3))["stats"]
+    ok("moved files still have pictures, genres and a year", moved["topSeries"][0]["id"] and moved["topMovies"][0]["year"] and moved["topMovies"][0]["id"] and len(moved["genres"]) > 1, (moved["topSeries"], moved["topMovies"], moved["genres"]))
+    ok("and are the same movie as before", len(moved["topMovies"]) == 1 and moved["topMovies"][0]["seconds"] == 6000, moved["topMovies"])
+    jf.login("alice")
     ok("the rank among the others is shown", stats["comparison"]["of"] == 4, stats["comparison"])
     ok("the library history is an estimate", review("2020")["stats"]["estimated"] and not stats["estimated"])
     ok("times are shown in the zone of the reader", jf.mine("/Wrapped?period=%s&zone=Asia/Tokyo" % year)["stats"]["hours"] != stats["hours"])
